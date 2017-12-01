@@ -25,7 +25,7 @@ Let's open the "image":https://prnt.sc/hhrbyd!:D
 Seems like we didn't find the flag yet, the image tells us that we're getting closer to the flag, it's maybe hiding something?
 Let's try to extract something from this image using "foremost" ( foremost is a great tool for extracting hidden files in images, sounds, ...etc. It comes with Kali linux by default. You can get the windows version "here":https://foremost.soft112.com/ )
 "Using foremost":https://prnt.sc/hhregw
-So as you can see, foremost generated two files:
+So as you can see, foremost extracted two files:
 "Output":https://prnt.sc/hhrgmp
 A "PNG file":https://prnt.sc/hhrh6h, which is basically the image without any hidden file inside of it ( if i'm not mistaken )
 A "ZIP file":https://prnt.sc/hhrhq6, which has a text file inside of it ( bruteforceme_[1cs_enemy].txt )
