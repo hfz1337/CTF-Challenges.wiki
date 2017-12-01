@@ -1,0 +1,45 @@
+Hello everyone! :D  
+This is gonna be my write up for the first challenge which is about steganography! So, let's get started!
+
+We first notice that we "can't open the image":https://prnt.sc/hhqy3p, which means that the image has been encrypted with some way.
+Let's look at the image binaries!
+You can do that using the 'xxd' tool avaiable in Linux, or using HxD ( Hexeditor ) if you work on windows, you can download it "here":http://www.01net.com/telecharger/windows/Utilitaire/manipulation_de_fichier/fiches/110455.html.
+I will "use":https://prnt.sc/hhqzg3 the 'xxd' tool as i am on Linux.
+"Output screenshot":https://prnt.sc/hhrtvb
+The first bytes of the image are: 91 0a 72 e2
+While a normal PNG file starts with the following signature: 89 50 4e 47 ( You can read more about the PNG file format, in the following "wikipedia page":https://en.wikipedia.org/wiki/Portable_Network_Graphics. )
+The challenge gives us a word, which seems to be like a hint: "SETYB"
+Looking at the word closely, and trying to understand its meaning, we notice that the word only gives sense when reversed:
+If we read "SETYB" from right to left, we get: "BYTES"
+This hint is crucial, it gives us an idea on how the image was encrypted: Reversed bytes!
+Let's confirm that!
+We'll reverse the first bytes of the image, to see if we get the standard PNG file signature:
+"Source code":https://prnt.sc/hhr60l
+"Output":https://prnt.sc/hhr8m2
+As we can see, the output, is the standard PNG file signature!
+So, effectively, when the bytes of the image are reversed, we'll get a readable PNG image!
+I'm gonna make a python script which take each byte of the encrypted image, reverse it, then put it back on another file, which will contain our readable image:
+"Source code":https://prnt.sc/hhra8t
+When executed, the image ch1_decrypted.png will be "generated":https://prnt.sc/hhrbhk:
+Let's open the "image":https://prnt.sc/hhrbyd!:D
+Seems like we didn't find the flag yet, the image tells us that we're getting closer to the flag, it's maybe hiding something?
+Let's try to extract something from this image using "foremost" ( foremost is a great tool for extracting hidden files in images, sounds, ...etc. It comes with Kali linux by default. You can get the windows version "here":https://foremost.soft112.com/ )
+"Using foremost":https://prnt.sc/hhregw
+So as you can see, foremost generated two files:
+"Output":https://prnt.sc/hhrgmp
+A "PNG file":https://prnt.sc/hhrh6h, which is basically the image without any hidden file inside of it ( if i'm not mistaken )
+A "ZIP file":https://prnt.sc/hhrhq6, which has a text file inside of it ( bruteforceme_[1cs_enemy].txt )
+Let's "unzip":https://prnt.sc/hhri5o this ZIP file! :D 
+It is password protected :P, but we've got a hint related to the zip password. The text file's name is "bruteforceme_[1cs_enemy]", so we have to perform a bruteforce attack in order to crack this zip file, how?
+The text file's name also gives us a track to follow: "1cs_enemy"
+In ESI, the 1CS enemy, is the only, and the only "Souici" xD
+But we're not sure if that's the correct password! Because it can be written in other many ways, for example, with lower/upper cases mixed together, or special caracters.
+Let's "generate a passlist":https://prnt.sc/hhrkri!
+When the script is executed, the file "passlist.lst":https://prnt.sc/hhrl83 is generated.
+Now, let's perform a dictionnary attack on that zip file!
+For that, i used a simple "script":https://prnt.sc/hhrnbb, which verifies if the password is correct, or not.
+When we run the script, we get the following "output":https://prnt.sc/hhro9h, which says: "[ KEY FOUND ] [ SouiCI ]"
+Which means that we found the correct password, and the zip file has been unzipped :D 
+And it contains the "flag":https://prnt.sc/hhrold that we were looking for :d 
+
+Stay tuned for another write up! :D  
