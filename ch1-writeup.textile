@@ -33,7 +33,7 @@ Let's "unzip":https://prnt.sc/hhri5o this ZIP file! :D
 It is password protected :P, but we've got a hint related to the zip password. The text file's name is "bruteforceme_[1cs_enemy]", so we have to perform a bruteforce attack in order to crack this zip file, how?
 The text file's name also gives us a track to follow: "1cs_enemy"
 In ESI, the 1CS enemy, is the only, and the only "Souici" xD
-But we're not sure if that's the correct password! Because it can be written in other many ways, for example, with lower/upper cases mixed together, or special caracters.
+But we're not sure if that's the correct password! Because it can be written in many ways, for example, with lower/upper cases mixed together, or special caracters.
 Let's "generate a passlist":https://prnt.sc/hhrkri!
 When the script is executed, the file "passlist.lst":https://prnt.sc/hhrl83 is generated.
 Now, let's perform a dictionnary attack on that zip file!
